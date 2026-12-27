@@ -1,6 +1,4 @@
 
-// ELEMENTOS HTML
-
 const yesBtn = document.getElementById('yesBtn');
 const noBtn = document.getElementById('noBtn');
 
@@ -8,8 +6,6 @@ const response = document.getElementById('response');
 
 const fireflies = document.getElementById('fireflies');
 const butterflies = document.getElementById('butterflies');
-
-// CREAR LUCIERNAGAS
 
 function createFireflies() {
 
@@ -48,8 +44,6 @@ function createFireflies() {
         fireflies.appendChild(firefly);
     }
 }
-
-// CREAR MARIPOSAS
 
 function createButterflies() {
 
@@ -101,15 +95,11 @@ function createButterflies() {
     }
 }
 
-// OSCURECER EL PAISAJE AL ACERCARSE A NO
-
 noBtn.addEventListener('mouseenter', () => {
 
     document.body.classList.add('no-hover');
 
 });
-
-// RESTAURAR LA ILUMINACION AL ALEJARSE
 
 noBtn.addEventListener('mouseleave', () => {
 
@@ -125,21 +115,20 @@ yesBtn.addEventListener('click', () => {
 
 });
 
-// BOTON NO
-
 noBtn.addEventListener('click', () => {
 
-    response.textContent =
-        'Gracias por responder con sinceridad.';
+    // Intenta cerrar la pestaña
+    window.close();
+
+    // Si el navegador no lo permite, deja una página en blanco
+    setTimeout(() => {
+        window.location.replace('about:blank');
+    }, 200);
 
 });
 
-// INICIAR ANIMACIONES
-
 createFireflies();
 createButterflies();
-
-// ESTRELLAS QUE ESCRIBEN EL MENSAJE
 
 const starCanvas = document.getElementById('starText');
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -227,9 +216,6 @@ yesBtn.addEventListener('click', () => {
 window.addEventListener('resize', () => {
     if (document.body.classList.contains('bouquet-mode')) mostrarMensaje();
 });
-
-// TULIPANES: ABRIR Y CERRAR EL RAMO
-
 const ramoScene = document.getElementById('ramoScene');
 
 document.querySelectorAll('.tulipan').forEach(flor => {
